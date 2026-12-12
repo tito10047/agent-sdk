@@ -45,6 +45,28 @@ volá Claude alebo ChatGPT cez MCP v mene prihláseného používateľa.
 - Semver: zmena signatúry interfaceu alebo odobratie enum hodnoty = major;
   nový konštruktorový parameter s defaultom = minor.
 
+## Verzia 4.3
+
+Iba aditívne:
+
+- `Ai\AiTaskInterface` + `Ai\Dto\AiTaskRequest` / `AiTaskResult` / `UntrustedText`, enum
+  `Ai\Quality` (`Standard`|`High`) a `Ai\Exception\AiTaskRefusedException` (s
+  `AiTaskRefusalReason`) — jediná cesta balíka k AI modelu: jedno volanie so štruktúrovanou
+  odpoveďou, bez nástrojov a bez slučky. Balík volí kvalitu, model, rozpočet, záznam behu,
+  ohradenie vstupu a validáciu odpovede voči JSON Schema vlastní jadro. Úlohu treba
+  deklarovať v `aiTasks` v `leoness-agent.json` (podrobne `docs/ai-ulohy.md`).
+- `Platform\SourceTextInterface` + `Platform\Dto\ExtractedText` / `SourceLine` — text
+  súboru (msg, pdf, docx, xlsx, csv) ako očíslované riadky, tými istými čítačkami, aké
+  používa platforma. `ExtractedText::fromString()` očísluje text (napr. telo e-mailu).
+- `Mail\IncomingMessageHandlerInterface` + `Mail\Dto\IncomingMessage` — automatické
+  spracovanie prijatej pošty z cronu v schránkach, ktoré správca handleru priradil: fakty
+  (vrátane SPF/DKIM/DMARC), telo ako `ExtractedText`, prílohy ako `StoredFileHandleInterface`.
+  Neoverenú doménu musí handler odmietnuť sám (podrobne `docs/posta.md`).
+- `Platform\FileUploadsInterface` + `Exception\FileRejectedException` — vlastná obrazovka
+  balíka uloží nahratý súbor ako súbor platformy (tie isté pravidlá nahrávania ako jadro,
+  vlastník je prihlásený človek) a dostane `StoredFileHandleInterface`, ktorý čítajú aj
+  `SourceTextInterface` a súborový voter.
+
 ## Verzia 4.1
 
 Pribudli `Tool\ToolRefusedException`, `Platform\FileDeliveryInterface` (súbor, ktorý nástroj
